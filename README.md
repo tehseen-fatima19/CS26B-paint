@@ -1,6 +1,6 @@
 # CS26B Paint Project
 
-**Name:** YOUR NAME
+**Name:** Tehseen Fatima
 
 **Roll Number:** BSCS26078
 
