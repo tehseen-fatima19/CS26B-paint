@@ -36,9 +36,7 @@ static const unsigned char FONT[95][5] = {
     {0x00,0x00,0x7F,0x00,0x00}, {0x00,0x41,0x36,0x08,0x00}, {0x10,0x08,0x08,0x10,0x08}
 };
 
-// ---------------------------------------------------------------------------
 // basic pixels
-// ---------------------------------------------------------------------------
 
 void put_pixel(Picture& img, int x, int y, RGB c) {
     if (x < 0 || y < 0 || x >= img.W || y >= img.H) return;
@@ -99,9 +97,7 @@ void shade_rect(Picture& img, int x1, int y1, int x2, int y2, double darkness) {
     }
 }
 
-// ---------------------------------------------------------------------------
 // line
-// ---------------------------------------------------------------------------
 
 // a round "brush dot" of the given thickness centred on (x, y)
 static void brush(Picture& img, int x, int y, int thickness, RGB c) {
@@ -145,9 +141,7 @@ void line(Picture& img, int x1, int y1, int x2, int y2, int thickness, RGB c) {
     }
 }
 
-// ---------------------------------------------------------------------------
 // rectangle
-// ---------------------------------------------------------------------------
 
 void rectangle(Picture& img, int x1, int y1, int x2, int y2, int thickness, RGB c, bool filled) {
     if (x1 > x2) std::swap(x1, x2);
@@ -166,9 +160,7 @@ void rectangle(Picture& img, int x1, int y1, int x2, int y2, int thickness, RGB 
     fill_rect(img, x2 - thickness + 1, y1, x2, y2, c);   // right
 }
 
-// ---------------------------------------------------------------------------
 // circle and arc (both test every pixel in the bounding box against the radius)
-// ---------------------------------------------------------------------------
 
 static void ring(Picture& img, int cx, int cy, int radius, int thickness, RGB c,
                  bool filled, bool use_angle, double start, double sweep) {
@@ -226,9 +218,7 @@ void arc(Picture& img, int cx, int cy, int radius, double start_deg, double swee
     ring(img, cx, cy, radius, thickness, c, false, true, start_deg, sweep_deg);
 }
 
-// ---------------------------------------------------------------------------
 // triangle and polygon
-// ---------------------------------------------------------------------------
 
 static double edge(double ax, double ay, double bx, double by, double px, double py) {
     return (bx - ax) * (py - ay) - (by - ay) * (px - ax);
@@ -310,9 +300,7 @@ void polygon(Picture& img, int cx, int cy, int radius, int sides, double rotatio
     }
 }
 
-// ---------------------------------------------------------------------------
 // shape: one function for all shapes, driven by a mouse drag
-// ---------------------------------------------------------------------------
 
 void shape(Picture& img, int kind, int x1, int y1, int x2, int y2, int thickness, RGB c, bool filled, double extra) {
     double dx = x2 - x1;
@@ -340,9 +328,7 @@ void shape(Picture& img, int kind, int x1, int y1, int x2, int y2, int thickness
     }
 }
 
-// ---------------------------------------------------------------------------
 // flood fill
-// ---------------------------------------------------------------------------
 
 static unsigned char visited[1000 * 1000];
 
@@ -383,9 +369,7 @@ void flood_fill(Picture& img, int sx, int sy, RGB c, int tolerance) {
     }
 }
 
-// ---------------------------------------------------------------------------
 // text
-// ---------------------------------------------------------------------------
 
 int text_width(const char* s, int scale) {
     int widest = 0;
@@ -434,9 +418,7 @@ void text(Picture& img, const char* s, int x, int y, int scale, RGB c) {
     }
 }
 
-// ---------------------------------------------------------------------------
 // keyboard input shown inside the picture
-// ---------------------------------------------------------------------------
 
 static const int BANNER_H = 30;
 static unsigned char saved_rows[BANNER_H][1000][3];

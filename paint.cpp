@@ -13,10 +13,6 @@
 #include <ctime>
 #include <algorithm>
 
-// ---------------------------------------------------------------------------
-// Global state (pictures are 3 MB each, so they must be global, never local)
-// ---------------------------------------------------------------------------
-
 Picture canvas;   // the real picture the user is editing
 Picture view;     // what is shown on screen: canvas + preview + toolbar + status bar
 Picture loaded;   // scratch picture used when opening files
@@ -107,9 +103,7 @@ const int EDIT_KEYS[] = { '1', '2', '3', '4', '5', '6', '7', '8', '9', '0',
                           'I', 'W', 'B', 'K', 'L', 'P', 'R' };
 const int EDIT_COUNT = 18;      // title line + 17 items
 
-// ---------------------------------------------------------------------------
 // Small helpers
-// ---------------------------------------------------------------------------
 
 void set_status(const std::string& msg) {
     status_text = msg;
@@ -145,9 +139,7 @@ void new_canvas(int w, int h) {
     fill_rect(canvas, 0, 0, w - 1, h - 1, WHITE);
 }
 
-// ---------------------------------------------------------------------------
 // Undo / redo (whole-picture snapshots)
-// ---------------------------------------------------------------------------
 
 void push_undo() {
     if (undo_n == MAX_UNDO) {            // full: forget the oldest snapshot
@@ -195,9 +187,7 @@ void redo() {
     set_status("Redo");
 }
 
-// ---------------------------------------------------------------------------
 // Drawing with the current tool
-// ---------------------------------------------------------------------------
 
 bool is_shape_tool(Tool t) {
     return t == T_LINE || t == T_RECT || t == T_CIRCLE || t == T_TRIANGLE ||
@@ -230,9 +220,7 @@ void select_tool(Tool t) {
     set_status(std::string("Tool: ") + TOOL_NAMES[t]);
 }
 
-// ---------------------------------------------------------------------------
 // File commands
-// ---------------------------------------------------------------------------
 
 bool ends_with_bmp(const std::string& s) {
     if (s.size() < 4) return false;
@@ -278,9 +266,7 @@ void do_new() {
     set_status("New blank canvas");
 }
 
-// ---------------------------------------------------------------------------
 // Edit menu (Tab)
-// ---------------------------------------------------------------------------
 
 void do_edit(int op) {
     edit_mode = false;
@@ -403,9 +389,8 @@ void do_edit(int op) {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Toolbar (drawn on top of the picture, clickable with the mouse)
-// ---------------------------------------------------------------------------
+ 
 
 enum Action {
     A_UNDO = 100, A_REDO, A_SAVE, A_OPEN, A_NEW, A_EDIT, A_FILL, A_SMALLER, A_BIGGER
@@ -578,9 +563,7 @@ void draw_toolbar() {
     text(view, "2nd (right-click a box)", x + 22, y + 4, 1, RGB{170, 175, 200});
 }
 
-// ---------------------------------------------------------------------------
-// Keyboard
-// ---------------------------------------------------------------------------
+// Keyboar
 
 struct ToolKey {
     int key;
@@ -725,9 +708,7 @@ void handle_keys() {
     if (!edit_mode) handle_draw_keys();
 }
 
-// ---------------------------------------------------------------------------
 // Mouse
-// ---------------------------------------------------------------------------
 
 int overlay_width(const char* lines[], int count) {
     int widest = 0;
@@ -847,9 +828,7 @@ void handle_mouse() {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Drawing the window contents: canvas + preview + toolbar + status bar + help
-// ---------------------------------------------------------------------------
 
 void draw_overlay(const char* lines[], int count) {
     int w = overlay_width(lines, count);
@@ -920,9 +899,7 @@ void render() {
     else if (help_state == 2) draw_overlay(HELP_LINES, HELP_COUNT);
 }
 
-// ---------------------------------------------------------------------------
 // main
-// ---------------------------------------------------------------------------
 
 int main(int argc, char** argv) {
     std::srand((unsigned)std::time(NULL));
