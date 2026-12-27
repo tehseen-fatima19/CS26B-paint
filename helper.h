@@ -1,4 +1,3 @@
-// Roll number: BSCS26078
 #ifndef DISPLAY_HELPER_H
 #define DISPLAY_HELPER_H
 
